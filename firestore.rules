@@ -1,8 +1,8 @@
 rules_version = '2';
 
 // Big Sandwich Night
-// Guests sign in anonymously (no account). Anyone with the link can read the
-// list and add claims. Guests can delete only their own claims. Hosts listed
+// Guests sign in anonymously (no account). Anyone with an event link can read
+// that event's list and add claims. Guests can delete only their own claims. Hosts listed
 // in the `admins` collection can delete or restore anyone's.
 
 service cloud.firestore {
@@ -15,6 +15,10 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function eventExists(eventId) {
+      return exists(/databases/$(database)/documents/events/$(eventId));
     }
 
     function str(v, max) {
@@ -32,14 +36,25 @@ service cloud.firestore {
         && d.t is number;
     }
 
-    match /claims/{claimId} {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && validClaim(request.resource.data)
-        && (request.resource.data.by == request.auth.uid || isAdmin());
-      allow delete: if signedIn()
-        && (resource.data.by == request.auth.uid || isAdmin());
-      allow update: if false;
+    // Events are created by hand in the Firebase console. The document ID is
+    // the code in the share link (?event=<id>), so use a random auto-ID.
+    // Guests can fetch an event only if they know its ID; listing is blocked
+    // so IDs can't be discovered.
+    match /events/{eventId} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow write: if false;
+
+      match /claims/{claimId} {
+        allow read: if signedIn() && eventExists(eventId);
+        allow create: if signedIn()
+          && eventExists(eventId)
+          && validClaim(request.resource.data)
+          && (request.resource.data.by == request.auth.uid || isAdmin());
+        allow delete: if signedIn()
+          && (resource.data.by == request.auth.uid || isAdmin());
+        allow update: if false;
+      }
     }
 
     // Host list. Add documents here by hand in the Firebase console.

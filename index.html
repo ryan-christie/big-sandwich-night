@@ -30,6 +30,8 @@ header{background:var(--band);color:var(--bandink);padding:36px 0 32px}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
 header h1{font-size:clamp(40px,7vw,64px)}
 header p{margin:10px 0 0;font-size:17px;max-width:60ch}
+header .when{font-weight:700;font-size:19px;margin-top:12px}
+header .when:empty{display:none}
 .who{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .who label{font-weight:700}
 .who input{background:light-dark(#fff,#16110d);border-color:var(--bandink);width:min(100%,280px)}
@@ -46,10 +48,11 @@ header p{margin:10px 0 0;font-size:17px;max-width:60ch}
   <div class="wrap hero">
     <div>
       <h1>Big Sandwich Night</h1>
+      <p class="when" id="eventDesc"></p>
       <p>We've got the bread. You bring the good stuff. Claim what you're bringing so we don't end up with eleven jars of mayo and zero pickles.</p>
       <div class="who">
         <label for="who">Your name</label>
-        <input id="who" name="who" autocomplete="name" placeholder="e.g. Pat from Admissions" maxlength="60">
+        <input id="who" name="who" autocomplete="name" placeholder="Witness me!" maxlength="60">
       </div>
       <div class="stats" id="stats">
         <div><b id="sCovered">0/0</b><span>suggested items claimed</span></div>
@@ -73,6 +76,16 @@ header p{margin:10px 0 0;font-size:17px;max-width:60ch}
     </div>
   </div>
 </header>
+
+<style>
+.gate{padding:48px 20px 24px}
+.gate h2{font-size:clamp(28px,4vw,38px)}
+.gate p{max-width:60ch;font-size:17px}
+</style>
+<div class="gate wrap" id="gate" hidden>
+  <h2>Which sandwich night?</h2>
+  <p id="gateMsg">This sign-up sheet needs an event link from your host. Ask them for the link that ends in <code>?event=</code> followed by a code.</p>
+</div>
 
 <style>
 section{padding:40px 0 8px}
@@ -259,19 +272,36 @@ $('addForm').addEventListener('submit',async e=>{
 });
 
 render();
+const eventId=(new URLSearchParams(location.search).get('event')||'').trim();
+const validId=/^[A-Za-z0-9_-]{1,64}$/.test(eventId);
+function gate(msg){
+ db=null;
+ if(msg)$('gateMsg').textContent=msg;
+ $('gate').hidden=false;
+ document.querySelectorAll('section,#stats').forEach(el=>el.hidden=true);
+ status(msg?'No matching event.':'No event link.','bad');
+}
 (async()=>{
+ if(!validId){gate(eventId?'That event link doesn\'t look right. Double-check it with your host.':'');return}
  const timer=setTimeout(()=>{if(!loaded)status('Still connecting. Check your connection and reload.','bad')},10000);
  const V='13.4.0',B='https://www.gstatic.com/firebasejs/'+V+'/';
  try{
   const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged},F,{firebaseConfig}]=await Promise.all([
-   import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js'),import('./firebase-config.js')]);
+   import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js'),import('./firebase-config.js?v='+Date.now())]);
   if(!firebaseConfig?.projectId||/YOUR_/.test(firebaseConfig.projectId))throw new Error('firebase-config.js has not been filled in yet.');
   const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=F.getFirestore(app);
   const uid=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u.uid)}},rej);signInAnonymously(auth).catch(rej)});
   myId=uid;$('devId').textContent='Device ID (hosts only need this): '+uid;
+  let ev=null;
+  try{ev=await F.getDoc(F.doc(fs,'events',eventId))}catch(e){console.error(e)}
+  if(!ev||!ev.exists()){clearTimeout(timer);gate('We couldn\'t find that event. The link may be old or mistyped, so check with your host.');return}
+  const desc=String(ev.data().description||'').trim().slice(0,200);
+  $('eventDesc').textContent=desc;
+  if(desc)document.title='Big Sandwich Night · '+desc;
   try{canAdmin=(await F.getDoc(F.doc(fs,'admins',uid))).exists()}catch(e){canAdmin=false}
-  db={set:(id,o)=>F.setDoc(F.doc(fs,'claims',id),o),del:id=>F.deleteDoc(F.doc(fs,'claims',id))};
-  F.onSnapshot(F.collection(fs,'claims'),snap=>{
+  const claimDoc=id=>F.doc(fs,'events',eventId,'claims',id);
+  db={set:(id,o)=>F.setDoc(claimDoc(id),o),del:id=>F.deleteDoc(claimDoc(id))};
+  F.onSnapshot(F.collection(fs,'events',eventId,'claims'),snap=>{
    clearTimeout(timer);loaded=true;
    claims=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c&&norm(c.name)&&norm(c.label)).sort((a,b)=>(a.t||0)-(b.t||0));
    status('Live. Changes from everyone show up here automatically.','live');render();
