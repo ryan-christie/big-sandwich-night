@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Sandwich Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110d);--ink:light-dark(#2b1a0e,#f6ecdf);--muted:light-dark(#6e5a49,#bba893);--band:light-dark(#f5c518,#2a2109);--bandink:light-dark(#2b1a0e,#f5c518);--red:light-dark(#cf3426,#ff6f5e);--leaf:light-dark(#2e7a31,#7cc680);--line:light-dark(#ecdfc9,#3a2f25);--card:light-dark(#fffaf0,#201913);--chip:light-dark(#f6ecd8,#2d241c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+input,select{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--bandink);padding:36px 0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+header h1{font-size:clamp(40px,7vw,64px)}
+header p{margin:10px 0 0;font-size:17px;max-width:60ch}
+.who{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who label{font-weight:700}
+.who input{background:light-dark(#fff,#16110d);border-color:var(--bandink);width:min(100%,280px)}
+.stats{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.stats b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:34px;line-height:1}
+.stats span{font-size:14px}
+.status{margin-top:14px;font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.dot.live{background:var(--leaf)}.dot.bad{background:var(--red)}
+.art svg{width:100%;height:auto;max-height:260px;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{order:-1;max-width:260px}}
+</style>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>Big Sandwich Night</h1>
+      <p>We've got the bread. You bring the good stuff. Claim what you're bringing so we don't end up with eleven jars of mayo and zero pickles.</p>
+      <div class="who">
+        <label for="who">Your name</label>
+        <input id="who" name="who" autocomplete="name" placeholder="e.g. Pat from Admissions" maxlength="60">
+      </div>
+      <div class="stats" id="stats">
+        <div><b id="sCovered">0/0</b><span>suggested items claimed</span></div>
+        <div><b id="sPeople">0</b><span>people bringing</span></div>
+        <div><b id="sReady">0/7</b><span>sandwiches fully stocked</span></div>
+      </div>
+      <div class="status"><i class="dot" id="dot"></i><span id="statusText">Connecting to the shared list…</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 220">
+        <ellipse cx="160" cy="205" rx="140" ry="10" fill="#000" opacity=".12"/>
+        <rect x="30" y="168" width="260" height="30" rx="12" fill="#d89a4a"/>
+        <path d="M24 160 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 v10 h-256z" fill="#6bb04a"/>
+        <rect x="34" y="140" width="252" height="18" rx="8" fill="#e8798a"/>
+        <path d="M40 132 h240 l-14 22 l-14 -10 l-16 16 l-18 -16 l-20 14 l-22 -14 l-20 18 l-18 -18 l-20 12 l-18 -12 l-16 16 l-18 -14 l-16 10z" fill="#ffd23f"/>
+        <rect x="30" y="112" width="260" height="20" rx="9" fill="#a8413a"/>
+        <g fill="#d7372a"><ellipse cx="80" cy="106" rx="30" ry="8"/><ellipse cx="160" cy="106" rx="30" ry="8"/><ellipse cx="240" cy="106" rx="30" ry="8"/></g>
+        <path d="M30 100 q0 -70 130 -74 q130 4 130 74z" fill="#e0a654"/>
+        <g fill="#fff4d6"><ellipse cx="110" cy="56" rx="4" ry="2.2" transform="rotate(-20 110 56)"/><ellipse cx="150" cy="44" rx="4" ry="2.2"/><ellipse cx="196" cy="52" rx="4" ry="2.2" transform="rotate(20 196 52)"/><ellipse cx="130" cy="70" rx="4" ry="2.2"/><ellipse cx="226" cy="72" rx="4" ry="2.2" transform="rotate(25 226 72)"/><ellipse cx="80" cy="78" rx="4" ry="2.2" transform="rotate(-30 80 78)"/><ellipse cx="176" cy="68" rx="4" ry="2.2"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:40px 0 8px}
+section h2{font-size:clamp(28px,4vw,38px)}
+.lede{color:var(--muted);margin:6px 0 20px}
+.sands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.sand{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.sand h3{font-size:21px}
+.sand .desc{font-size:14px;color:var(--muted);margin:6px 0 10px}
+.bar{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf);transition:width .4s}
+.pct{font-size:14px;font-weight:600;margin:6px 0 10px}
+.ing{display:flex;flex-wrap:wrap;gap:6px}
+.ing button{border:0;border-radius:999px;padding:4px 10px;font-size:13px;min-height:30px;background:var(--chip)}
+.ing button.need{background:transparent;box-shadow:inset 0 0 0 2px var(--red);color:var(--red);font-weight:600}
+.ing button.have{color:var(--leaf);font-weight:600}
+.ing button.have::before{content:"✓ "}
+</style>
+<section id="sandwiches">
+  <div class="wrap">
+    <h2>What can we build?</h2>
+    <p class="lede">Each classic fills in as people claim ingredients. Red ones are still up for grabs; tap one to jump to it.</p>
+    <div class="sands" id="sands"></div>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.toggle{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
+.toggle input{width:22px;height:22px;min-height:0}
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--band);color:var(--bandink);padding:16px;border-radius:16px;margin-bottom:22px}
+.add .f{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}
+.add label{font-weight:700;font-size:14px}
+.add input,.add select{background:light-dark(#fff,#16110d);border-color:var(--bandink)}
+.add h3{flex:1 1 100%;font-size:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.cat{border-top:6px solid var(--ink);padding-top:10px}
+.cat h3{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cat h3 small{font-family:"Work Sans",sans-serif;font-size:14px;color:var(--muted);font-weight:600}
+.cat .sub{font-size:14px;color:var(--muted);margin:4px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.row.flash{animation:fl 1.4s}
+@keyframes fl{0%,40%{background:var(--band)}100%{background:transparent}}
+.row .nm{font-weight:600}
+.row .nt{font-size:13px;color:var(--muted)}
+.row .tag{font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
+.row .who2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.row .who2:empty{display:none}
+.pill{display:inline-flex;align-items:center;gap:2px;background:var(--chip);border-radius:999px;padding:2px 4px 2px 10px;font-size:14px;color:var(--leaf);font-weight:600}
+.pill button{border:0;background:transparent;color:var(--muted);width:30px;height:30px;border-radius:50%;font-size:16px;line-height:1}
+.pill button:hover{background:var(--line)}
+.pill.solo{padding-right:10px}
+.claim{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:600;font-size:14px}
+.claim.open{background:var(--red);border-color:var(--red);color:#fff}
+.claim:disabled{opacity:.5;cursor:default}
+.hint{color:var(--red);font-weight:600;font-size:14px}
+</style>
+<section id="list">
+  <div class="wrap">
+    <h2>The sign-up sheet</h2>
+    <p class="lede">Hit "I'll bring it" on anything you're covering. Doubling up is fine, nobody has ever complained about too much provolone.</p>
+    <form class="add" id="addForm" autocomplete="off">
+      <h3>Bringing something not on the list?</h3>
+      <div class="f"><label for="newItem">What is it?</label><input id="newItem" name="newItem" maxlength="80" placeholder="e.g. Hot honey"></div>
+      <div class="f" style="flex:0 1 200px"><label for="newCat">Where does it go?</label>
+        <select id="newCat" name="newCat"></select></div>
+      <button class="btn" type="submit">Add and claim it</button>
+      <span class="hint" id="addHint" role="status"></span>
+    </form>
+    <div class="tools">
+      <label class="toggle"><input type="checkbox" id="needOnly"> Show only what's still needed</label>
+      <span class="hint" id="nameHint" role="status"></span>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<style>
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:transparent;border:2px solid var(--bg);color:var(--bg);border-radius:8px;min-height:40px;padding:4px 12px;font-weight:700}
+</style>
+<footer><div class="wrap">Everyone with the link sees the same list, live. Your name is just what you type above, so use the one people will recognize. You can remove your own claims from the same device and browser you made them on.<br><span id="devId"></span></div></footer>
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="undo" type="button">Undo</button></div>
+
+<script type="module">
+{
+const CATS=[
+ {id:'meats',name:'Meats',items:[['salami','Genoa salami'],['capicola','Capicola (hot and sweet)'],['mortadella','Mortadella'],['pepperoni','Pepperoni'],['ham','Ham'],['turkey','Turkey'],['roast-beef','Roast beef'],['pastrami','Pastrami'],['corned-beef','Corned beef'],['bacon','Bacon','Precooked saves you a lot of grease management']]},
+ {id:'cheeses',name:'Cheeses',items:[['provolone','Provolone'],['swiss','Swiss'],['cheddar','Sharp cheddar'],['american','American'],['mozzarella','Fresh mozzarella','A caprese option for anyone avoiding meat']]},
+ {id:'condiments',name:'Condiments',items:[['mayo','Mayo'],['yellow-mustard','Yellow mustard'],['dijon','Dijon'],['brown-mustard','Spicy brown mustard'],['horseradish','Horseradish sauce'],['italian','Italian dressing'],['oil-vinegar','Olive oil and red wine vinegar'],['russian','Russian or Thousand Island'],['olive-salad','Olive salad'],['giardiniera','Giardiniera']]},
+ {id:'toppings',name:'Toppings',items:[['lettuce','Shredded lettuce'],['tomato','Tomato'],['red-onion','Red onion'],['banana-peppers','Banana peppers'],['pepperoncini','Pepperoncini'],['pickles','Dill pickles'],['sauerkraut','Sauerkraut'],['roasted-peppers','Roasted red peppers'],['avocado','Avocado'],['arugula','Arugula'],['oregano','Dried oregano'],['salt-pepper','Salt and pepper']]},
+ {id:'bread',name:'Bread',sub:'The hosts provide bread. Claim one here if you are covering it, so it shows up as handled.',items:[['sub-rolls','Sub rolls'],['ciabatta','Ciabatta'],['rye','Sliced rye'],['sourdough','Sourdough'],['white','White bread','For clubs'],['sesame-loaf','Round sesame loaf','For muffuletta']]},
+ {id:'other',name:'Everything else',sub:'Sides, chips, desserts, drinks, whatever.',items:[]}
+];
+const ITEMS={};CATS.forEach(c=>c.items.forEach(([id,label,note])=>ITEMS[id]={id,label,note,cat:c.id}));
+const SANDS=[
+ {n:'Italian Club',d:'Genoa salami, capicola, ham, sometimes turkey. Provolone. Mayo or Italian dressing, lettuce, tomato, red onion, banana peppers, served triple-decker style.',g:[['salami'],['capicola'],['ham'],['provolone'],['mayo','italian'],['lettuce'],['tomato'],['red-onion'],['banana-peppers']]},
+ {n:'Italian Sub / Hoagie',d:'Genoa salami, capicola, mortadella, pepperoni. Provolone. Oil and vinegar, oregano, shredded lettuce, tomato, onion, pepperoncini or hot giardiniera.',g:[['salami'],['capicola'],['mortadella'],['pepperoni'],['provolone'],['oil-vinegar'],['oregano'],['lettuce'],['tomato'],['red-onion'],['pepperoncini','giardiniera'],['sub-rolls']]},
+ {n:'Muffuletta',d:'Salami, mortadella, ham. Provolone and Swiss. Olive salad (the non-negotiable part) on a round sesame loaf.',g:[['salami'],['mortadella'],['ham'],['provolone'],['swiss'],['olive-salad'],['sesame-loaf']]},
+ {n:'Classic Club',d:'Turkey, ham, bacon. Cheddar or American. Mayo, lettuce, tomato, toasted white bread.',g:[['turkey'],['ham'],['bacon'],['cheddar','american'],['mayo'],['lettuce'],['tomato'],['white']]},
+ {n:'Turkey Club',d:'Turkey and bacon. Swiss or provolone. Mayo, lettuce, tomato, avocado optional.',g:[['turkey'],['bacon'],['swiss','provolone'],['mayo'],['lettuce'],['tomato']]},
+ {n:'Ham and Swiss',d:'Black forest or honey ham. Swiss. Dijon or honey mustard, pickles, rye or pretzel bun.',g:[['ham'],['swiss'],['dijon'],['pickles'],['rye']]},
+ {n:'Roast Beef and Cheddar',d:'Rare roast beef. Sharp cheddar. Horseradish sauce, red onion, arugula.',g:[['roast-beef'],['cheddar'],['horseradish'],['red-onion'],['arugula']]}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
+const keyOf=c=>c.item&&ITEMS[c.item]?c.item:'c:'+norm(c.label).toLowerCase();
+
+let db=null,myId=null,canAdmin=false,claims=[],loaded=false,lastRemoved=null,toastT;
+
+$('newCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('newCat').value='other';
+try{const n=localStorage.getItem('bsn-name');if(n&&!$('who').value)$('who').value=n}catch(e){}
+$('who').addEventListener('input',()=>{try{localStorage.setItem('bsn-name',norm($('who').value))}catch(e){};$('nameHint').textContent='';render()});
+$('needOnly').addEventListener('change',render);
+
+function status(t,cls){$('statusText').textContent=t;$('dot').className='dot '+(cls||'')}
+
+function byKey(){const m={};claims.forEach(c=>{(m[keyOf(c)]??=[]).push(c)});return m}
+function mine(c){return !!myId&&c.by===myId}
+
+function render(){
+ const m=byKey(),needOnly=$('needOnly').checked;
+ const all=Object.keys(ITEMS),covered=all.filter(k=>m[k]).length;
+ $('sCovered').textContent=`${covered}/${all.length}`;
+ $('sPeople').textContent=new Set(claims.map(c=>norm(c.name).toLowerCase())).size;
+ let ready=0;
+ $('sands').innerHTML=SANDS.map(s=>{
+  const have=s.g.filter(g=>g.some(k=>m[k])).length,p=Math.round(have/s.g.length*100);
+  if(have===s.g.length)ready++;
+  return `<article class="sand"><h3>${esc(s.n)}</h3><p class="desc">${esc(s.d)}</p>
+   <div class="bar" role="img" aria-label="${p}% of ingredients claimed"><i style="width:${p}%"></i></div>
+   <div class="pct">${have} of ${s.g.length} covered${have===s.g.length?' · ready to build':''}</div>
+   <div class="ing">${s.g.map(g=>{const ok=g.some(k=>m[k]);return `<button type="button" class="${ok?'have':'need'}" data-go="${g[0]}">${esc(g.map(k=>ITEMS[k].label).join(' or '))}</button>`}).join('')}</div></article>`}).join('');
+ $('sReady').textContent=`${ready}/${SANDS.length}`;
+
+ const customs={};claims.forEach(c=>{const k=keyOf(c);if(k.startsWith('c:')){const cat=CATS.some(x=>x.id===c.cat)?c.cat:'other';(customs[cat]??={})[k]??=norm(c.label)}});
+ const off=!db||!loaded;
+ $('cats').innerHTML=CATS.map(cat=>{
+  const rows=[...cat.items.map(([id,label,note])=>({k:id,label,note})),...Object.entries(customs[cat.id]||{}).map(([k,label])=>({k,label,custom:true}))];
+  const shown=rows.filter(r=>!needOnly||!m[r.k]);
+  const done=rows.filter(r=>m[r.k]).length;
+  if(!rows.length&&needOnly)return '';
+  return `<div class="cat"><h3>${esc(cat.name)} <small>${done}/${rows.length} claimed</small></h3>${cat.sub?`<p class="sub">${esc(cat.sub)}</p>`:''}
+   ${shown.map(r=>{const cs=m[r.k]||[],already=cs.some(mine);
+    return `<div class="row" id="row-${esc(r.k.replace(/[^a-z0-9-]/gi,'_'))}"><div><span class="nm">${esc(r.label)}</span>${r.custom?'<span class="tag">added</span>':''}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>
+     <button type="button" class="claim ${cs.length?'':'open'}" data-claim="${esc(r.k)}" data-label="${esc(r.label)}" data-cat="${cat.id}" ${off||already?'disabled':''}>${already?'You\'re on it':cs.length?'Me too':'I\'ll bring it'}</button>
+     <div class="who2">${cs.map(c=>{const del=mine(c)||canAdmin;return `<span class="pill${del?'':' solo'}">${esc(c.name)}${del?`<button type="button" data-del="${esc(c.id)}" aria-label="Remove ${esc(c.name)} from ${esc(r.label)}">×</button>`:''}</span>`}).join('')}</div></div>`}).join('')}
+   ${!shown.length&&rows.length?'<p class="sub">All covered here.</p>':''}${!rows.length?'<p class="sub">Nothing yet.</p>':''}</div>`}).join('');
+}
+
+function needName(){const n=norm($('who').value);if(!n){$('nameHint').textContent='Add your name at the top first.';$('who').focus();$('who').scrollIntoView({block:'center',behavior:'smooth'});return null}return n}
+
+async function addClaim(k,label,cat){
+ const name=needName();if(!name||!db)return false;
+ if((byKey()[k]||[]).some(mine))return true;
+ const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+ const doc={item:k.startsWith('c:')?null:k,label,cat,name,by:myId||null,t:Date.now()};
+ try{await db.set(id,doc);return true}catch(e){console.error(e);status('That didn\'t save. Try reloading the page.','bad');return false}
+}
+
+document.addEventListener('click',async e=>{
+ const go=e.target.closest('[data-go]');
+ if(go){const r=$('row-'+go.dataset.go);if(r){if($('needOnly').checked&&!r.isConnected)return;r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}else if($('needOnly').checked){$('needOnly').checked=false;render();$('row-'+go.dataset.go)?.scrollIntoView({block:'center'})}return}
+ const cl=e.target.closest('[data-claim]');
+ if(cl){cl.disabled=true;const ok=await addClaim(cl.dataset.claim,cl.dataset.label,cl.dataset.cat);if(!ok)cl.disabled=false;return}
+ const dl=e.target.closest('[data-del]');
+ if(dl&&db){const c=claims.find(x=>x.id===dl.dataset.del);if(!c)return;const{id,...rest}=c;
+  try{await db.del(id);lastRemoved={id,rest};$('toastMsg').textContent=`Removed ${c.name} from ${c.label}`;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}catch(err){status('Couldn\'t remove that one.','bad')}}
+});
+$('undo').addEventListener('click',async()=>{if(!lastRemoved||!db)return;const r=lastRemoved;lastRemoved=null;$('toast').hidden=true;try{await db.set(r.id,r.rest)}catch(e){status('Undo didn\'t save.','bad')}});
+
+$('addForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('addHint').textContent='';
+ const label=norm($('newItem').value);if(!label){$('newItem').focus();return}
+ if(!db||!loaded){$('addHint').textContent='Still connecting, try again in a sec.';return}
+ const lower=label.toLowerCase(),match=Object.values(ITEMS).find(i=>i.label.toLowerCase()===lower);
+ const k=match?match.id:'c:'+lower,cat=match?match.cat:$('newCat').value;
+ const existing=claims.find(c=>keyOf(c)===k);
+ if(await addClaim(k,match?match.label:(existing?norm(existing.label):label),existing?.cat||cat)){$('newItem').value='';$('addHint').textContent=match?`${match.label} was already on the list, so you're claimed there.`:'Added.'}
+});
+
+render();
+(async()=>{
+ const timer=setTimeout(()=>{if(!loaded)status('Still connecting. Check your connection and reload.','bad')},10000);
+ const V='13.4.0',B='https://www.gstatic.com/firebasejs/'+V+'/';
+ try{
+  const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged},F,{firebaseConfig}]=await Promise.all([
+   import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js'),import('./firebase-config.js')]);
+  if(!firebaseConfig?.projectId||/YOUR_/.test(firebaseConfig.projectId))throw new Error('firebase-config.js has not been filled in yet.');
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=F.getFirestore(app);
+  const uid=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u.uid)}},rej);signInAnonymously(auth).catch(rej)});
+  myId=uid;$('devId').textContent='Device ID (hosts only need this): '+uid;
+  try{canAdmin=(await F.getDoc(F.doc(fs,'admins',uid))).exists()}catch(e){canAdmin=false}
+  db={set:(id,o)=>F.setDoc(F.doc(fs,'claims',id),o),del:id=>F.deleteDoc(F.doc(fs,'claims',id))};
+  F.onSnapshot(F.collection(fs,'claims'),snap=>{
+   clearTimeout(timer);loaded=true;
+   claims=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c&&norm(c.name)&&norm(c.label)).sort((a,b)=>(a.t||0)-(b.t||0));
+   status('Live. Changes from everyone show up here automatically.','live');render();
+  },err=>{console.error(err);clearTimeout(timer);status('Couldn\'t load the shared list. Try reloading the page.','bad')});
+ }catch(e){console.error(e);clearTimeout(timer);db=null;status('Couldn\'t connect: '+(e?.message||e),'bad');render()}
+})();
+}
+</script>
+</body>
+</html>

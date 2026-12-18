@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Big Sandwich Night
+// Guests sign in anonymously (no account). Anyone with the link can read the
+// list and add claims. Guests can delete only their own claims. Hosts listed
+// in the `admins` collection can delete or restore anyone's.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function str(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+
+    function validClaim(d) {
+      return d.keys().hasOnly(['item', 'label', 'cat', 'name', 'by', 't'])
+        && d.keys().hasAll(['label', 'cat', 'name', 'by', 't'])
+        && str(d.label, 80)
+        && str(d.name, 60)
+        && d.cat in ['meats', 'cheeses', 'condiments', 'toppings', 'bread', 'other']
+        && (d.get('item', null) == null || str(d.get('item', null), 40))
+        && d.by is string
+        && d.t is number;
+    }
+
+    match /claims/{claimId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && validClaim(request.resource.data)
+        && (request.resource.data.by == request.auth.uid || isAdmin());
+      allow delete: if signedIn()
+        && (resource.data.by == request.auth.uid || isAdmin());
+      allow update: if false;
+    }
+
+    // Host list. Add documents here by hand in the Firebase console.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
