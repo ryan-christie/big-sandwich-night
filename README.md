@@ -24,7 +24,6 @@ A shared sign-up sheet for Big Sandwich Night. Guests open the link, type their 
    ```
    npm install -g firebase-tools
    firebase login
-   # put your project ID in .firebaserc first
    firebase deploy --only firestore:rules
    ```
 5. **Turn on GitHub Pages.** Repo > Settings > Pages > Source: Deploy from a branch > `main` / root.
